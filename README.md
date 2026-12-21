@@ -31,7 +31,8 @@ the potential to introduce dropouts that could cause click in an audio stream, a
 
 1. Clone the FavriTube_dx source from the relevan Github repository.
 2. Move into "src" directory, open a terminal, and entger the command: dx serve --platform web. This will result in the necessary dependancies being downloaded and the program to compile. Give it time on the first run. Subsequent starts will be a lot faster.
-3. Open your web browser and navigate to http://localhost:8080. Wait for the browser code to compile and the home page to appear. At this time an empty database name db.sqlite should have been created in the root directory.
+3. Open your web browser and navigate to http://localhost:8080. Wait for the browser code to compile and the home page to appear.
+4. As soon as the app does any operation that needs database access it will be automatically created in the root directory.
 
 # Evaluation
 
@@ -83,6 +84,14 @@ A Report button is provided in several places in the application. This displays 
 
 ---
 
+# Running the Server standalone
+
+Once compiled, the server executable can be found in the path favritube_dx/target/dx/favritube_dx/debug/web/ along with its database and Public
+folder. You can run the Server exe standalone if you wish. Remember to open your web-browser on localhost:8080. 
+
+---
+
+
 # ScreenShots
 
 ## Home Page: ![alt text](screenshots/HomePage.png)
@@ -108,4 +117,12 @@ A Report button is provided in several places in the application. This displays 
 ## Report:![alt text](screenshots/Report.png)
 
 
----# favritube_dx
+---
+
+# Licence
+
+This project is dual licensed under the MIT and Apache 2.0 licenses. 
+Unless you explicitly state otherwise, any contribution intentionally submitted for inclusion in this repository, by you, shall be licensed as MIT or Apache
+2.0, without any additional terms or conditions.
+
+---
