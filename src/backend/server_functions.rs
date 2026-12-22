@@ -119,6 +119,7 @@ pub async fn add_new_import(video_url: String, youtube_id: String, category_id: 
     if count > (0,) {
         Ok("EXISTS".to_string())
     } else {
+        if category_id.len() > 0 {
         sqlx::query("INSERT INTO video (video_url, youtube_id, category_id, categoryname, title, author_name, thumbnail_url,
              marked) VALUES(?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)")
             .bind(&video_url)
@@ -132,7 +133,20 @@ pub async fn add_new_import(video_url: String, youtube_id: String, category_id: 
 
         .execute(pool).await
         .map_err(|err| ServerFnError::new(err.to_string()))?;
+        } else { //Omit category fields to post as nulls
+        sqlx::query("INSERT INTO video (video_url, youtube_id, title, author_name, thumbnail_url,
+             marked) VALUES(?1, ?2, ?3, ?4, ?5, ?6)")
+            .bind(&video_url)
+            .bind(&youtube_id)
+            .bind(&title)
+            .bind(&author_name)
+            .bind(&thumbnail_url)
+            .bind(&marked)
 
+        .execute(pool).await
+        .map_err(|err| ServerFnError::new(err.to_string()))?;
+
+        }
         Ok("IMPORTED".to_string())
     }
 }
