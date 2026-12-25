@@ -2,6 +2,8 @@
 #[cfg(feature = "server")]
 use sqlx::{Executor, Pool, Sqlite};
 #[cfg(feature = "server")]
+use sqlx_core::pool::maybe::MaybePoolConnection::PoolConnection;
+#[cfg(feature = "server")]
 use tokio::sync::OnceCell;
 
 #[cfg(feature = "server")]
@@ -16,29 +18,10 @@ async fn init_db() -> sqlx::Pool<sqlx::Sqlite> {
 
     let pool = sqlx::SqlitePool::connect_with(options).await.unwrap();
 
-    // Create tables (or use sqlx::migrate!() instead)
-    pool.execute("
-    CREATE TABLE IF NOT EXISTS video (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      category_id INTEGER,
-      categoryname TEXT,
-      video_url TEXT unique,
-      youtube_id TEXT,
-      title TEXT,
-      author_name TEXT,
-      thumbnail_url TEXT,
-      marked INTEGER,
-      FOREIGN KEY (category_id)
-         REFERENCES category (id))
-  ").await.unwrap();
-
-  pool.execute("
-    CREATE TABLE IF NOT EXISTS category (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      categoryname TEXT UNIQUE,
-      marked INTEGER)
-    ").await.unwrap();
-
+    sqlx::migrate!()
+        .run(&pool)
+        .await.expect("Failed to run migrations");
+      
     pool
 }
 
